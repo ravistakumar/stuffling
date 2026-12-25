@@ -1,0 +1,15 @@
+{
+  "name": "stuffling",
+  "version": "0.1.0",
+  "description": "Ask any AI for a stuffed animal, and get a sewing pattern whose edges really match.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "stuffling": "bin/stuffling.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "stuffling.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/pattern.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}

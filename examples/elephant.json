@@ -1,0 +1,15 @@
+{
+  "name": "Edna, Who Never Forgets Snacks",
+  "line": "She still remembers your biscuit from 2019.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "pear", "size": [14, 14], "color": "#8fa9c4", "front": "#cbdae7", "flat_bottom": true},
+    {"name": "head", "shape": "ball", "size": [14, 13], "on": "body", "at": [0, 82], "color": "#8fa9c4"},
+    {"name": "ears", "shape": "flat", "size": [11, 10.5], "outline": "round", "on": "head", "at": [84, 16], "point": [98, 8], "pair": true, "color": "#8fa9c4", "inside": "#f3a6b4"},
+    {"name": "trunk", "shape": "tube", "size": [4.4, 8], "tip": 3, "on": "head", "at": [0, -16], "point": [0, -30], "color": "#8fa9c4", "sole": "#f3a6b4"},
+    {"name": "legs", "shape": "tube", "size": [5.4, 5.5], "tip": 6, "on": "body", "at": [40, -28], "point": [26, -4], "pair": true, "color": "#8fa9c4", "sole": "#f3a6b4"},
+    {"name": "arms", "shape": "tube", "size": [4, 6.5], "tip": 4.4, "on": "body", "at": [70, 20], "point": [58, -30], "pair": true, "color": "#8fa9c4"},
+    {"name": "hair", "shape": "flat", "size": [2.4, 4.2], "outline": "leaf", "single": true, "on": "head", "at": [0, 80], "point": [-90, 62], "repeat": {"count": 3, "step": [0, -19]}, "color": "#f2b33d"}
+  ],
+  "face": {"on": "head", "eyes": {"style": "dot", "size": 2, "at": [27, 9]}, "cheeks": {"size": 2, "at": [44, -12], "color": "#f3a6b4"}}
+}

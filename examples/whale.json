@@ -1,0 +1,11 @@
+{
+  "name": "Big Deborah",
+  "line": "Gentle. Enormous. Afraid of ducks.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "egg", "size": [17, 22], "tilt": -90, "color": "#3f6f9f", "front": "#f4efe2", "pieces": 8, "front_pieces": 3},
+    {"name": "tail", "shape": "flat", "size": [16, 9.5], "outline": "fluke", "on": "body", "at": [180, 14], "point": [180, 42], "color": "#3f6f9f"},
+    {"name": "flippers", "shape": "flat", "size": [5.5, 8.5], "outline": "paddle", "on": "body", "at": [72, -20], "point": [96, -14], "turn": 70, "pair": true, "color": "#3f6f9f", "inside": "#7fb0d6"}
+  ],
+  "face": {"on": "body", "eyes": {"style": "dot", "size": 1.9, "at": [42, 4]}, "mouth": {"style": "smile", "size": 5.5, "at": [0, -2]}, "cheeks": {"size": 2.2, "at": [34, -10]}}
+}

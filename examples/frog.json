@@ -1,0 +1,18 @@
+{
+  "name": "Mayor Hopkins",
+  "line": "Elected by a pond of four.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "egg", "size": [14, 13.5], "color": "#6fae4e", "front": "#e9efb0", "flat_bottom": true},
+    {"name": "head", "shape": "ball", "size": [16, 11.5], "on": "body", "at": [0, 88], "color": "#6fae4e"},
+    {"name": "eye bumps", "shape": "ball", "size": [5.4, 5.4], "on": "head", "at": [46, 46], "pair": true, "color": "#6fae4e"},
+    {"name": "legs", "shape": "tube", "size": [4.8, 7], "tip": 5.8, "on": "body", "at": [48, -27], "point": [38, -2], "pair": true, "color": "#6fae4e", "sole": "#e9efb0"},
+    {"name": "arms", "shape": "tube", "size": [3.6, 6], "tip": 4, "on": "body", "at": [66, 24], "point": [50, -24], "pair": true, "color": "#6fae4e"},
+    {"name": "top hat", "shape": "tube", "size": [4.2, 4.6], "tip": 5, "on": "head", "at": [0, 90], "color": "#3a3350", "sole": "#3a3350"}
+  ],
+  "face": {"on": "head", "mouth": {"style": "smile", "size": 7, "at": [0, -8]}, "cheeks": {"size": 2.2, "at": [44, -6], "color": "#f08b8b"}},
+  "patches": [
+    {"name": "eye whites", "shape": "oval", "size": [3.6, 3.6], "on": "eye bumps", "at": [0, 8], "color": "#fffdf4"},
+    {"name": "pupils", "shape": "oval", "size": [1.7, 2.1], "on": "eye bumps", "at": [0, 5], "color": "#2b2430"}
+  ]
+}

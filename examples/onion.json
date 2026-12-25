@@ -1,0 +1,15 @@
+{
+  "name": "Emotional Onion",
+  "line": "You cut him once. He remembers.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "drop", "size": [17, 20], "color": "#efc56b", "flat_bottom": true, "pieces": 8, "front": "#f6d98f", "front_pieces": 1},
+    {"name": "sprouts", "shape": "flat", "size": [3.8, 8.5], "outline": "paddle", "on": "body", "at": [90, 62], "point": [70, 66], "pair": true, "color": "#7bb35b"},
+    {"name": "legs", "shape": "tube", "size": [4.2, 4.5], "tip": 5, "on": "body", "at": [26, -28], "point": [16, -6], "pair": true, "color": "#efc56b", "sole": "#7bb35b"},
+    {"name": "arms", "shape": "tube", "size": [3.4, 5], "tip": 3.6, "on": "body", "at": [78, -4], "point": [70, -30], "pair": true, "color": "#efc56b"}
+  ],
+  "face": {"on": "body", "eyes": {"style": "round", "size": 2.8, "at": [17, 2]}, "mouth": {"style": "wobbly", "size": 3, "at": [0, -9]}, "cheeks": {"size": 2, "at": [34, -8]}},
+  "patches": [
+    {"name": "tear", "shape": "drop", "size": [1.5, 2.2], "on": "body", "at": [24, -9], "color": "#6db7e8"}
+  ]
+}

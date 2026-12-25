@@ -1,0 +1,14 @@
+{
+  "name": "Professor Flop",
+  "line": "Has a theory about carrots. It is long.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "pear", "size": [13, 14], "color": "#c9a07a", "front": "#f6ead9", "flat_bottom": true},
+    {"name": "head", "shape": "egg", "size": [12.5, 11], "on": "body", "at": [0, 84], "color": "#c9a07a"},
+    {"name": "ears", "shape": "flat", "size": [6, 15], "outline": "long", "on": "head", "at": [48, 58], "point": [78, 28], "pair": true, "color": "#c9a07a", "inside": "#f5b8b4"},
+    {"name": "feet", "shape": "tube", "size": [4.6, 5.5], "tip": 5.6, "on": "body", "at": [38, -28], "point": [24, 4], "pair": true, "color": "#c9a07a", "sole": "#f6ead9"},
+    {"name": "arms", "shape": "tube", "size": [3.6, 5.5], "tip": 3.8, "on": "body", "at": [66, 24], "point": [46, -34], "pair": true, "color": "#c9a07a"},
+    {"name": "tail", "shape": "ball", "size": [5, 5], "on": "body", "at": [180, -22], "color": "#f6ead9"}
+  ],
+  "face": {"on": "head", "eyes": {"style": "dot", "size": 1.7, "at": [27, 4]}, "nose": {"size": 1.7, "at": [0, -6], "color": "#e5808a"}, "mouth": {"style": "cat", "size": 2.6, "at": [0, -17]}, "cheeks": {"size": 2, "at": [44, -14]}}
+}

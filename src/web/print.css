@@ -1,0 +1,14 @@
+#paper { display: none; }
+@page { margin: 0; }
+@media print {
+  html, body { height: auto; min-height: 0; background: #fff !important; overflow: visible; } body::before, body::after { display: none !important; } body > :not(#paper) { display: none !important; }
+  #paper { display: block; color: #000; font: 10.5pt/1.35 Rockwell, "Roboto Slab", Georgia, serif; }
+  .sheet { position: relative; width: 19cm; height: 25.7cm; margin: 0 auto; padding: 0; break-after: page; overflow: hidden; box-sizing: border-box; top: 1cm; } .sheet:last-child { break-after: auto; } .sheet svg { display: block; } .sheet h1 { font-size: 27pt; line-height: 1.08; color: #000; } .sheet h2 { font-size: 18pt; line-height: 1.15; margin: 0 0 4mm; overflow-wrap: anywhere; } .sheet h3 { font-size: 11pt; margin: 0 0 .6mm; } .sheet p { margin: 0; }
+  .book { padding-top: 1.5mm; }
+  .book header { display: flex; justify-content: space-between; gap: 6mm; } .book header > div { width: 9.6cm; overflow-wrap: anywhere; } .book header img { width: 8.6cm; height: 8.6cm; } .book .line { font-size: 12pt; margin: 1.5mm 0 3mm; }
+  .book dl { display: grid; grid-template-columns: 1.7cm 1fr; gap: 1.2mm 2mm; margin: 0; } .book dt { font-weight: 800; } .book dd { margin: 0; }
+  .how { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; margin: 4mm 0; border: solid #000; border-width: .3mm 0; padding: 3mm 0; } .how svg { width: 100%; } .how h3 { margin-top: 1.5mm; } .how p { font-size: 8.6pt; line-height: 1.26; } .how h3 { font-size: 10pt !important; }
+  .tables { display: flex; gap: 8mm; margin-bottom: 3mm; } .tables table { flex: 1; border-collapse: collapse; font-size: 9pt; align-self: flex-start; table-layout: fixed; } .tables td, .tables th { text-align: left; padding: .5mm 1mm; border-bottom: .15mm solid #999; overflow-wrap: anywhere; } .tables th:nth-child(1) { width: 7mm; } .tables th:nth-child(3) { width: 9mm; } .tables th:nth-child(4) { width: 23mm; }
+  .note { font-size: 9.5pt; margin-top: 1.5mm !important; } .book footer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; } .ruler i { display: inline-block; width: 5cm; height: 2mm; border: solid #000; border-width: 0 .4mm .4mm; box-sizing: border-box; margin-right: 1.5mm; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 7mm; } .steps li { display: grid; grid-template-columns: 3.9cm 1fr; gap: 3mm; height: 5.8cm; overflow: hidden; align-items: start; } .steps img { width: 3.9cm; height: 3.9cm; border: .25mm solid #000; border-radius: 3mm; box-sizing: border-box; } .steps p { font-size: 9.2pt; line-height: 1.3; overflow-wrap: anywhere; }
+}

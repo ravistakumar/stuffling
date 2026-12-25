@@ -1,0 +1,15 @@
+{
+  "name": "Gary From Accounts",
+  "line": "Formal on the outside. Fish on the inside.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "egg", "size": [16, 19], "color": "#39435f", "front": "#fbf6ea", "pieces": 8, "front_pieces": 3, "flat_bottom": true},
+    {"name": "beak", "shape": "cone", "size": [4.2, 4], "on": "body", "at": [0, 22], "point": [0, 8], "color": "#f2a03a"},
+    {"name": "wings", "shape": "flat", "size": [5.5, 10], "outline": "wing", "on": "body", "at": [90, 24], "point": [96, -46], "turn": 80, "pair": true, "color": "#39435f", "inside": "#39435f"},
+    {"name": "feet", "shape": "flat", "size": [6, 5.5], "outline": "round", "on": "body", "at": [28, -47], "point": [16, 4], "pair": true, "color": "#f2a03a"}
+  ],
+  "face": {"on": "body", "eyes": {"style": "round", "size": 2.6, "at": [22, 34]}, "cheeks": {"size": 2, "at": [37, 20]}},
+  "patches": [
+    {"name": "necktie", "shape": "drop", "size": [2.6, 6.5], "on": "body", "at": [0, -7], "color": "#d94f5c"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Tiny Terrence",
+  "line": "Roars at spoons.",
+  "stands": true,
+  "parts": [
+    {"name": "body", "shape": "pear", "size": [14, 14], "color": "#4aa79a", "front": "#f6e3a1", "flat_bottom": true},
+    {"name": "head", "shape": "egg", "size": [12.5, 11.5], "on": "body", "at": [0, 82], "color": "#4aa79a"},
+    {"name": "snout", "shape": "ball", "size": [7.5, 6], "on": "head", "at": [0, -16], "color": "#4aa79a"},
+    {"name": "legs", "shape": "tube", "size": [5, 5], "tip": 5.8, "on": "body", "at": [42, -28], "point": [30, -4], "pair": true, "color": "#4aa79a", "sole": "#f6e3a1"},
+    {"name": "arms", "shape": "tube", "size": [3.4, 4], "tip": 3.4, "on": "body", "at": [52, 18], "point": [30, -14], "pair": true, "color": "#4aa79a"},
+    {"name": "tail", "shape": "cone", "size": [6.4, 11], "on": "body", "at": [180, -26], "point": [180, 4], "color": "#4aa79a"},
+    {"name": "head spikes", "shape": "flat", "size": [3.4, 4], "outline": "point", "on": "head", "at": [180, 64], "turn": 90, "repeat": {"count": 3, "step": [0, -38]}, "color": "#f08a4b"},
+    {"name": "back spikes", "shape": "flat", "size": [3.6, 4], "outline": "point", "on": "body", "at": [180, 34], "turn": 90, "color": "#f08a4b"}
+  ],
+  "face": {"on": "head", "eyes": {"style": "dot", "size": 1.8, "at": [34, 16]}, "mouth": {"on": "snout", "style": "smile", "size": 3.4, "at": [0, -14]}},
+  "patches": [
+    {"name": "nostrils", "shape": "oval", "size": [0.7, 0.9], "on": "snout", "at": [18, 30], "pair": true, "color": "#2b2430"},
+    {"name": "cheeks", "shape": "oval", "size": [1.8, 1.4], "on": "head", "at": [56, -6], "pair": true, "color": "#f79aa6"}
+  ]
+}

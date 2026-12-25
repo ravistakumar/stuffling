@@ -1,0 +1,12 @@
+{
+  "name": "Octavia Hugs",
+  "line": "Six arms. She is still counting.",
+  "stands": true,
+  "parts": [
+    {"name": "head", "shape": "ball", "size": [16, 15], "color": "#e8796a"},
+    {"name": "arms", "shape": "cone", "size": [4.8, 10], "on": "head", "at": [30, -44], "point": [30, -14], "pair": true, "repeat": {"count": 3, "step": [60, 0]}, "color": "#e8796a"},
+    {"name": "bow", "shape": "flat", "size": [4.2, 4.6], "outline": "round", "on": "head", "at": [40, 58], "point": [90, 10], "color": "#ffd45e"},
+    {"name": "bow too", "shape": "flat", "size": [4.2, 4.6], "outline": "round", "on": "head", "at": [2, 74], "point": [-80, 20], "color": "#ffd45e"}
+  ],
+  "face": {"on": "head", "eyes": {"style": "sleepy", "size": 2.6, "at": [24, 2]}, "mouth": {"style": "smile", "size": 2.4, "at": [0, -9]}, "cheeks": {"size": 2.4, "at": [40, -10], "color": "#ffb3a0"}}
+}
