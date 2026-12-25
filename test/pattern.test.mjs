@@ -80,3 +80,8 @@ test("balance: a wide base stands, a leaning tower falls the way it leans", () =
 test("nesting keeps pieces apart and inside the sheet", () => {
   const sq = (s) => ({ pts: [[0, 0], [s, 0], [s, s], [0, s]] }), n = nest([sq(8), sq(8), sq(8), sq(8), sq(8)], { width: 19, height: 25.7 }); assert.equal(n.sheets, 1); assert.ok(n.places.every((p) => p.right <= 19.01 && p.bottom <= 25.71));
 });
+test("hundreds of big pieces are laid out quickly, each in its own place", () => {
+  const leaf = (r) => ({ pts: Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * 2 * Math.PI; return [r * Math.cos(a) * (0.35 + 0.1 * Math.cos(3 * a)), r * Math.sin(a)]; }) }), items = Array.from({ length: 300 }, (_, i) => leaf(6 + (i % 7) * 2)), start = performance.now(), n = nest(items, { width: 420, height: 300, cell: 0.9, gap: 0.3 });
+  assert.ok(performance.now() - start < 4000, `took ${Math.round(performance.now() - start)} ms`); assert.ok(n.places.every(Boolean));
+  const taken = new Set(); n.places.forEach((p, k) => { const key = `${p.sheet}/${p.dx.toFixed(2)}/${p.dy.toFixed(2)}`; assert.ok(!taken.has(key), `piece ${k} lies on another`); taken.add(key); });
+});

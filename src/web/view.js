@@ -58,7 +58,8 @@ export function viewer(canvas) {
   // Lays every single piece on the mat, in the shape of the space that is free on the screen.
   function lay(aspect) {
     const items = scene.insts.map((t) => { const s = (t.flip ? -1 : 1) * t.map.s; t.side = s; return { pts: t.piece.cutLine.map(([x, y]) => [x * s, y]) }; }), area = items.reduce((a, { pts }) => { const x = pts.map((p) => p[0]), y = pts.map((p) => p[1]); return a + (Math.max(...x) - Math.min(...x)) * (Math.max(...y) - Math.min(...y)); }, 0); let W = Math.sqrt(area * 0.9 * aspect), H, laid; const least = Math.max(...items.map(({ pts }) => Math.min(Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1]))))) + 1.5; W = Math.max(W, least);
-    for (let i = 0; i < 12; i++) { H = W / aspect; laid = nest(items, { width: W, height: H, cell: 0.45, gap: 0.3 }); if (laid.sheets === 1 && laid.places.every(Boolean)) break; W *= 1.09; }
+    // A bigger spread gets a coarser grid, so a huge creature is laid out as fast as a small one.
+    for (let i = 0; i < 12; i++) { H = W / aspect; laid = nest(items, { width: W, height: H, cell: Math.max(0.45, Math.sqrt(W * H) / 150), gap: 0.3 }); if (laid.sheets === 1 && laid.places.every(Boolean)) break; W *= 1.09; }
     const right = Math.max(...laid.places.map((p) => p?.right ?? 0)), bottom = Math.max(...laid.places.map((p) => p?.bottom ?? 0)); scene.insts.forEach((t, i) => { const p = laid.places[i] ?? { turn: false, dx: 0, dy: 0 }; t.seat = [p.turn ? 0 : 1, p.turn ? 1 : 0, p.dx - right / 2, p.dy - bottom / 2]; }); scene.spread = [right, bottom]; scene.aspect = aspect;
   }
   const spot = (t, [x, y]) => { const a = x * t.side, [c, s, dx, dy] = t.seat; return [c * a - s * y + dx, scene.lo[1] + 0.12, -(s * a + c * y + dy)]; };
