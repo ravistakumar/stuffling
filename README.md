@@ -2,6 +2,8 @@
 
 **Ask any AI for a stuffed animal, and get a sewing pattern whose edges really match.**
 
+**[Open stuffling](https://ravistakumar.github.io/stuffling/)** on your phone or computer. Nothing to install, no account.
+
 ![A soft toy elephant gets squished, falls apart into 34 flat pieces of felt, matching edges light up, and it sews itself back together](docs/demo.gif)
 
 You say who you want. Your AI designs it from simple soft shapes. stuffling works out the flat pieces, checks that every edge is as long as the edge it is sewn to, and prints them in real size with seam allowance, matching marks and steps.
@@ -12,10 +14,12 @@ Your cat as a wizard. A dinosaur with tiny arms and a big heart. An onion with f
 
 ## Make one
 
-1. Open [`stuffling.html`](stuffling.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open stuffling](https://ravistakumar.github.io/stuffling/).
 2. Say who it should be and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. Poke it, turn it around, and press **Unpick it** to see it fall apart into its pieces.
 4. Print the pattern at 100% and check that the line at the bottom is 5 cm long. A4 and Letter both work.
+
+The whole app is one file, so you can also keep it: open [`stuffling.html`](stuffling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 You need felt or fleece, toy stuffing, thread, a needle, pins and scissors. The first page tells you how much.
 
