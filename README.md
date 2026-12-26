@@ -1,6 +1,6 @@
 # stuffling
 
-**Ask any AI for a stuffed animal, and get a sewing pattern whose edges really match.**
+**Pick a stuffed animal or ask any AI for one, and get a sewing pattern whose edges really match.**
 
 **[Open stuffling](https://ravistakumar.github.io/stuffling/)** on your phone or computer. Nothing to install, no account.
 
@@ -19,13 +19,13 @@ Your cat as a wizard. A dinosaur with tiny arms and a big heart. An onion with f
 You need felt or fleece, toy stuffing, thread, a needle, pins and scissors. The first page tells you how much.
 
 1. [Open stuffling](https://ravistakumar.github.io/stuffling/).
-2. Say who it should be and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Poke it, turn it around, and press **Unpick it** to see it fall apart into its pieces.
+2. Press **Make your own** and pick an animal, ears, a color and a name. The flat pieces fly in and sew themselves together. No AI needed.
+3. Or say who it should be and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste it**. Poke it, turn it around, and press **Unpick it** to see it fall apart into its pieces.
 4. Print the pattern at 100% and check that the line at the bottom is 5 cm long. A4 and Letter both work. The first page says what you need and how to sew it.
 
 The whole app is one file, so you can also keep it: open [`stuffling.html`](stuffling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
-stuffling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+stuffling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 animals are kept in your own browser, and one button forgets them.
 
 ![A soft toy elephant gets squished, falls apart into 34 flat pieces of felt, matching edges light up, and it sews itself back together](docs/demo.gif)
 
