@@ -4,7 +4,9 @@
 
 **[Open stuffling](https://ravistakumar.github.io/stuffling/)** on your phone or computer. Nothing to install, no account.
 
-![A soft toy elephant gets squished, falls apart into 34 flat pieces of felt, matching edges light up, and it sews itself back together](docs/demo.gif)
+[![Someone types an idea into stuffling, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a stuffed penguin comes apart into flat pieces and sews itself back together. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>28 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/penguin.json).</sub>
 
 You say who you want. Your AI designs it from simple soft shapes. stuffling works out the flat pieces, checks that every edge is as long as the edge it is sewn to, and prints them in real size with seam allowance, matching marks and steps.
 
@@ -14,18 +16,29 @@ Your cat as a wizard. A dinosaur with tiny arms and a big heart. An onion with f
 
 ## Make one
 
+You need felt or fleece, toy stuffing, thread, a needle, pins and scissors. The first page tells you how much.
+
 1. [Open stuffling](https://ravistakumar.github.io/stuffling/).
-2. Say who it should be and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say who it should be and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back. Poke it, turn it around, and press **Unpick it** to see it fall apart into its pieces.
-4. Print the pattern at 100% and check that the line at the bottom is 5 cm long. A4 and Letter both work.
+4. Print the pattern at 100% and check that the line at the bottom is 5 cm long. A4 and Letter both work. The first page says what you need and how to sew it.
 
 The whole app is one file, so you can also keep it: open [`stuffling.html`](stuffling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
-You need felt or fleece, toy stuffing, thread, a needle, pins and scissors. The first page tells you how much.
-
 stuffling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![A soft grey elephant with pink ears on a pink cutting mat, next to the three steps](docs/page.png)
+![A soft toy elephant gets squished, falls apart into 34 flat pieces of felt, matching edges light up, and it sews itself back together](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[stuffling<br/>measures every seam]
+    C -->|good| D[Print the pattern and sew it]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## What it checks, and what it doesn't
 
@@ -70,6 +83,9 @@ It writes the page and a preview picture, and exits with 0 when everything fits 
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI only writes simple shapes, in centimetres. It says where each part sits on the body as two angles, so nothing floats. This is a complete animal:
 
 ```json
@@ -93,6 +109,8 @@ The AI only writes simple shapes, in centimetres. It says where each part sits o
 ```
 
 There are balls, eggs, pears and drops for bodies, tubes and cones for limbs, and eight flat outlines for ears, wings and fins. The full format is in the [guide the AI reads](skills/stuffling/SKILL.md), and there are eight animals to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
