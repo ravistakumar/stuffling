@@ -9,7 +9,7 @@ import { add, cross, dot, measure, mul, pointAt } from "../core/shapes.js";
 import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { viewer } from "./view.js";
 import { wake, mute, isMuted, squeeze, release, unpicking, sewing, landing, match } from "./sound.js";
-import { send, shelfOf, trip } from "./trip.js";
+import { send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), stage = $("stage"), over = $("lines"), pen = over.getContext("2d"), online = location.protocol.startsWith("http"), D = Math.PI / 180;
@@ -31,7 +31,7 @@ function trouble(title, list, { fixable = true } = {}) {
 let quality = 1, slow = 0; // a weak graphics chip gets fewer pixels, not fewer frames
 function measureScreen() {
   const r = stage.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), phone = innerWidth <= 820; width = r.width; height = r.height; for (const c of [stage, over]) { const k = c === stage ? dpr * quality : dpr, w = Math.round(width * k), h = Math.round(height * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } }
-  const words = $("words").offsetTop + $("words").offsetHeight, side = phone ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--side")); area = [12, Math.min(words + 8, height * 0.4), width - side - 12, making && phone ? Math.min(height, innerHeight - $("maker").offsetHeight) - 14 : making ? height - 40 : height - (phone ? 154 : 172) - (phone || $("back").hidden ? 0 : 70)]; if (eyes?.scene) settle();
+  const words = $("words").offsetTop + $("words").offsetHeight, side = phone ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--side")); area = [12, Math.min(words + 8, height * 0.4), width - side - 12, making && phone ? Math.min(height, innerHeight - $("maker").offsetHeight) - 14 : making ? height - 40 : height - (phone ? 154 : 172) - (phone || $("welcome").hidden ? 0 : 70)]; if (eyes?.scene) settle();
 }
 function settle() { const aspect = (area[2] - area[0]) / Math.max(1, area[3] - area[1]); if (!eyes.scene.aspect || Math.abs(aspect / eyes.scene.aspect - 1) > 0.06) eyes.lay(aspect); }
 const look = (a, b) => ({ d: [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)], up: [-Math.sin(a) * Math.sin(b), Math.cos(b), -Math.cos(a) * Math.sin(b)] });
@@ -133,14 +133,14 @@ async function open(input, { key = null, shared = false, entrance = false, live 
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our cat Pickle as a very important wizard", change: "Longer ears, a tiny cape, and make it grumpy" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
 const request = () => (mode() === "change" && current ? changePrompt($("wish").value, current) : chatPrompt($("wish").value));
-const travel = trip({ shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
-new MutationObserver(measureScreen).observe($("back"), { attributes: true, attributeFilter: ["hidden"] });
+const travel = chatTrip({ shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+new MutationObserver(measureScreen).observe($("welcome"), { attributes: true, attributeFilter: ["hidden"] });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? current));
 const toTop = () => { if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); }, bare = () => history.replaceState(null, "", location.pathname + location.search);
 let typing;
 async function readAnswer() {
   if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; wake();
-  if (await open($("answer").value, { entrance: true })) { bare(); travel.home(); if (problems.length) toast("Almost. Copy the fix request for your AI."); else if (report?.works) { toTop(); keepIt(); } }
+  if (await open($("answer").value, { entrance: true })) { bare(); travel.home(!problems.length); if (problems.length) toast("Almost. Copy the fix request for your AI."); else if (report?.works) { toTop(); keepIt(); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });

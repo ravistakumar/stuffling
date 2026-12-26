@@ -29,7 +29,7 @@
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <p class="hint">Ask your AI. This copies your request and opens the chat, ready to paste.</p>
+    <p class="hint ask">Ask your AI. This copies your request and opens the chat, ready to paste.</p>
     <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
     <button id="copy" class="plain">Use another AI: just copy it</button>
   </section>
@@ -59,7 +59,7 @@
   <div id="ready"><button id="sew" class="main">Sew it together</button><button type="button" id="nomaker" aria-label="Close without making it">✕</button></div>
 </form>
 <div id="paper"></div>
-<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste it</button><button id="later" aria-label="Not now">✕</button></div>
+<div id="welcome" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">/*SCRIPT*/</script>
 </body>
