@@ -4,9 +4,9 @@
 
 **[Open stuffling](https://ravistakumar.github.io/stuffling/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into stuffling, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a stuffed penguin comes apart into flat pieces and sews itself back together. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A soft toy elephant falls apart into flat pieces and matching edges light up. Someone presses Make your own, picks a bunny, floppy ears, blue and the name Big Susan, and its 34 pieces fly in and sew themselves together. Then they ask an AI for a penguin who works in accounts, copy its answer and paste it back, and the penguin is sewn together too. They press Print the pattern, and the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>28 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/penguin.json).</sub>
+<sub>45 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/penguin.json).</sub>
 
 You say who you want. Your AI designs it from simple soft shapes. stuffling works out the flat pieces, checks that every edge is as long as the edge it is sewn to, and prints them in real size with seam allowance, matching marks and steps.
 
@@ -20,14 +20,15 @@ You need felt or fleece, toy stuffing, thread, a needle, pins and scissors. The 
 
 1. [Open stuffling](https://ravistakumar.github.io/stuffling/).
 2. Press **Make your own** and pick an animal, ears, a color and a name. The flat pieces fly in and sew themselves together. No AI needed.
-3. Or say who it should be and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Poke it, turn it around, and press **Unpick it** to see it fall apart into its pieces.
-4. Print the pattern at 100% and check that the line at the bottom is 5 cm long. A4 and Letter both work. The first page says what you need and how to sew it.
+3. Or ask an AI for anybody you like. Say who it should be and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it.
+4. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**.
+5. Press **Print the pattern**. Print it at 100% and check that the line at the bottom is 5 cm long. A4 and Letter both work. The first page says what you need and how to sew it.
+
+You can also poke your animal, turn it around, and press **Unpick it** to see it fall apart into its pieces.
 
 The whole app is one file, so you can also keep it: open [`stuffling.html`](stuffling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 stuffling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 animals are kept in your own browser, and one button forgets them.
-
-![A soft toy elephant gets squished, falls apart into 34 flat pieces of felt, matching edges light up, and it sews itself back together](docs/demo.gif)
 
 ## How it works
 
