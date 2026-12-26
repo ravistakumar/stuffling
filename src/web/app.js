@@ -223,5 +223,5 @@ if (!eyes) toast("This browser can't show the soft animal, but printing works.")
 fillShelf(); requestAnimationFrame(tick);
 const given = $("given-recipe"); // set when an AI agent saved this page with a creature inside
 if (!(await fromLink())) { const broken = location.hash.startsWith("#plush="), [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && (await open(given.textContent, { shared: true, entrance: true })))) await open(r, { key }); if (broken) brokenLink(); }
-hirePainter();
+hirePainter(); setTimeout(() => { if (!$("animals").querySelector("label")) furnish(); }, calm.matches ? 0 : 400); // the maker's small pictures are painted before anybody opens it
 window.stuffling = { film(step) { film = step; tick(0); }, turn, unpick, open, get u() { return u; }, get report() { return report; }, get lit() { return lit; }, get reveal() { return reveal; }, area: () => area };
