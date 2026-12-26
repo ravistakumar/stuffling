@@ -23,7 +23,7 @@ function toast(message) { $("toast").textContent = message; $("toast").classList
 const mine = shelfOf("stuffling"), chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 let shown = null, reveal = null, twirl = null, own = false, antic = 0, making = null; // reveal: the pieces fly in and sew themselves together
 function trouble(title, list, { fixable = true } = {}) {
-  $("print").textContent = list.length && failed && current?.name ? `Print “${current?.name}” instead` : "Print the pattern"; problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request for my AI"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
+  $("print").textContent = list.length && failed && report?.works && current?.name ? `Print “${current?.name}” instead` : "Print the pattern"; problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request for my AI"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p.replace(/ \(In the recipe:.*?\)(?= |$)/g, "") })));
 }
 
