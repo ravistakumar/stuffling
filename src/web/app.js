@@ -23,7 +23,7 @@ function toast(message) { $("toast").textContent = message; $("toast").classList
 const mine = shelfOf("stuffling"), chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 let shown = null, reveal = null, twirl = null, own = false, antic = 0, making = null; // reveal: the pieces fly in and sew themselves together
 function trouble(title, list, { fixable = true } = {}) {
-  problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request for my AI"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
+  $("print").textContent = list.length && failed && current?.name ? `Print “${current?.name}” instead` : "Print the pattern"; problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request for my AI"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p.replace(/ \(In the recipe:.*?\)(?= |$)/g, "") })));
 }
 
@@ -150,7 +150,7 @@ $("sound").innerHTML = ON; $("sound").onclick = () => { const m = !isMuted(); mu
 // ---- Paper ----
 const picture = (box) => (o, z) => { const im = half(paint(built.made, built.model, { ...o, box, width: z * 2, height: z * 2, lines: true })), c = document.createElement("canvas"); c.width = im.width; c.height = im.height; c.getContext("2d").putImageData(new ImageData(im.data, im.width, im.height), 0, 0); return c.toDataURL("image/png"); };
 function fillPaper() { if (!report?.works || paperFor === built) return; $("paper").innerHTML = [...bookPages(built.pattern, report, colorName, picture(bounds(built.made))), ...patternPages(built.pattern, colorName)].join(""); paperFor = built; }
-$("print").onclick = async () => { if (!report?.works) return; const b = $("print"); b.disabled = true; b.textContent = "Cutting the paper…"; await rest(); await rest(); try { fillPaper(); await Promise.all([...$("paper").querySelectorAll("img")].map((i) => i.decode().catch(() => {}))); print(); } finally { b.disabled = !report?.works; b.textContent = "Print the pattern"; } };
+$("print").onclick = async () => { if (!report?.works) return; const b = $("print"); const says = b.textContent; b.disabled = true; b.textContent = "Cutting the paper…"; await rest(); await rest(); try { fillPaper(); await Promise.all([...$("paper").querySelectorAll("img")].map((i) => i.decode().catch(() => {}))); print(); } finally { b.disabled = !report?.works; b.textContent = says; } };
 addEventListener("beforeprint", fillPaper);
 
 // ---- Sharing. A link holds the whole recipe after the #, which browsers never send to a server. ----
@@ -193,7 +193,7 @@ function fillShelf() {
   const l = mine.list().flatMap((r) => { try { return [chip(JSON.stringify(r), r)]; } catch { return []; } }); $("forget").hidden = !l.length && !mine.wish; $("shelf").replaceChildren(...l, ...Object.entries(EXAMPLES).map(([k, r]) => chip(k, r))); mark(shown);
 }
 function keepIt() { mine.keep(current); shown = JSON.stringify(current); fillShelf(); $("shelf").scrollLeft = 0; }
-$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); fillShelf(); toast("Forgotten. Nothing of yours is kept here now."); }; $("wish").addEventListener("input", () => { $("forget").hidden = !mine.wish && !mine.list().length; });
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); fillShelf(); $("answer").value = ""; failed = null; trouble("", []); choice.name = NAMES[0]; if (!(shown in EXAMPLES)) document.querySelector("#shelf [data-key]").click(); /* yours leaves the screen too */ toast("Forgotten. Nothing of yours is kept here now."); }; $("wish").addEventListener("input", () => { $("forget").hidden = !mine.wish && !mine.list().length; });
 
 // ---- Make your own, with a few taps and no AI. ----
 const choice = { animal: "cat", colour: "ginger", ears: "pointy", name: NAMES[0] }; let earsChosen = false, before = null, soon = 0;
