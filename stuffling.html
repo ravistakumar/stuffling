@@ -42,7 +42,7 @@ button { font: inherit; font-weight: 700; line-height: 1.2; padding-block: 10px 
 #maker { position: fixed; z-index: 3; right: 18px; top: 18px; bottom: 18px; width: calc(var(--side) - 36px); display: flex; flex-direction: column; gap: 14px; overflow-y: auto; scrollbar-width: none; background: var(--felt); color: var(--cream); padding: 30px 28px 28px; border-radius: 30px; box-shadow: 0 2px 0 #0b2b24, 0 10px 24px #7a1f3d40; outline: 2.5px dashed #fff4e2a8; outline-offset: -11px; } #maker h2 { font-size: 30px; line-height: 1; margin: 0; } #maker > * { flex: none; }
 fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } legend, #naming label { font-weight: 700; padding: 0 0 7px; } #colours { display: flex; justify-content: space-between; gap: 0; }
 fieldset label { position: relative; cursor: pointer; display: grid; place-items: center; } fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-fieldset span { width: 100%; display: grid; justify-items: center; font-size: 14px; line-height: 1.2; padding: 3px 0 5px; border-radius: 16px; background: #0c342c; } fieldset canvas { width: 72px; height: 72px; max-width: 100%; } fieldset label:hover span { background: #0a2a24; } fieldset :checked + span { background: var(--cream); color: var(--ink); font-weight: 700; }
+fieldset span { width: 100%; display: grid; justify-items: center; font-size: 14px; line-height: 1.2; padding: 3px 0 5px; border-radius: 16px; background: #0c342c; } fieldset canvas { width: 72px; height: 72px; max-width: 100%; } fieldset label:hover :not(:checked) + span { background: #0a2a24; } fieldset :checked + span { background: var(--cream); color: var(--ink); font-weight: 700; }
 fieldset i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--felt); } #colours label { flex: 1; min-height: 44px; } fieldset :checked + i { outline: 3px solid var(--cream); } fieldset :focus-visible + span, fieldset :focus-visible + i { outline: 3px solid var(--gold); outline-offset: 2px; }
 #naming { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; } #naming label { grid-column: 1 / -1; } #name { font: inherit; font-weight: 700; width: 100%; min-width: 0; min-height: 48px; border: 0; border-radius: 12px; padding: 3px 13px 0; background: var(--cream); color: var(--ink); } #another { font-size: 14.5px; padding-inline: 13px; border-radius: 12px; }
 #ready { display: flex; gap: 8px; margin-top: auto; } #sew { flex: 1; font-size: 20px; min-height: 58px; } #nomaker { width: 58px; padding-inline: 0; } #maker :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -1169,13 +1169,16 @@ const m15 = await (async () => {
 // The trip to a chatbot and back: one tap out, one tap home, and nothing lost on the way.
 // Everything is kept in this browser only. Private windows and blocked storage just forget.
 const $ = (id) => document.getElementById(id);
+const flat = (t) => String(t).replace(/\s+/g, " ").trim();
 function shelfOf(app) {
   const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
   const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
   return {
     list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
-    clear() { for (const k of ["mine", "wish", "away"]) set(`${app}:${k}`, null); },
+    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
     get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
+    // The start of the last request, so that it is never mistaken for the answer, even after a refresh.
+    get sent() { const t = get(`${app}:sent`, ""); return typeof t === "string" ? t : ""; }, set sent(t) { set(`${app}:sent`, flat(t).slice(0, 60) || null); },
     // A trip is forgotten after an hour, so an old one never greets a new visit.
     get away() { return Date.now() - Number(get(`${app}:away`, 0)) < 36e5; }, set away(on) { set(`${app}:away`, on ? Date.now() : null); },
   };
@@ -1189,9 +1192,9 @@ function copyNow(text) {
 }
 
 function trip({ shelf, request, answer, say }) {
-  let sent = ""; const canPaste = !!navigator.clipboard?.readText, bar = $("back");
+  let sent = ""; const own = (t) => { const s = sent || shelf.sent; return !!s && flat(t).startsWith(s) && (say("That's your request, not the answer. Send it to your AI, then copy what it says."), true); }, canPaste = !!navigator.clipboard?.readText, bar = $("back");
   const wait = (on) => { shelf.away = on; document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
-  const leave = async (text) => { sent = text.trim(); const ok = await copyNow(text); if (ok) wait(true); say(ok ? "Copied. Paste it into the chat and send it." : "Your browser didn't allow copying."); };
+  const leave = async (text) => { shelf.sent = text; sent = flat(text).slice(0, 60); const ok = await copyNow(text); if (ok) wait(true); say(ok ? "Copied. Paste it into the chat and send it." : "Your browser didn't allow copying."); };
   document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(request())));
   $("copy").onclick = () => leave(request());
   $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; });
@@ -1200,12 +1203,12 @@ function trip({ shelf, request, answer, say }) {
     if (!canPaste) { byHand("Hold your finger in the box, then choose Paste."); return; }
     let text; try { text = await navigator.clipboard.readText(); } catch { byHand("Paste it into this box."); return; }
     if (!text.trim()) { say("Nothing is copied yet. Copy your AI's answer first."); return; }
-    if (sent && text.replace(/\r/g, "").trim() === sent.replace(/\r/g, "")) { say("That's your request, not the answer. Send it to your AI, then copy what it says."); return; }
+    if (own(text)) return;
     answer(text);
   };
   $("later").onclick = () => wait(false);
   if (shelf.away) wait(true);
-  return { home: () => wait(false), leave };
+  return { home: () => wait(false), leave, own };
 }
 
 // The phone's own share menu where there is one, and a copied link everywhere else.
@@ -1371,7 +1374,7 @@ $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems
 const toTop = () => { if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); }, bare = () => history.replaceState(null, "", location.pathname + location.search);
 let typing;
 async function readAnswer() {
-  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } wake();
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; wake();
   if (await open($("answer").value, { entrance: true })) { bare(); travel.home(); if (problems.length) toast("Almost. Copy the fix request for your AI."); else if (report?.works) { toTop(); keepIt(); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));

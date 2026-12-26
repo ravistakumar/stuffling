@@ -139,7 +139,7 @@ $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems
 const toTop = () => { if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" }); }, bare = () => history.replaceState(null, "", location.pathname + location.search);
 let typing;
 async function readAnswer() {
-  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } wake();
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; wake();
   if (await open($("answer").value, { entrance: true })) { bare(); travel.home(); if (problems.length) toast("Almost. Copy the fix request for your AI."); else if (report?.works) { toTop(); keepIt(); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
