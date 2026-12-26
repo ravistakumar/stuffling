@@ -53,3 +53,5 @@ fieldset i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid va
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 /* the trip to a chatbot: the copied line, and nothing on top of a new creation or an error */
 .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } .landed #toast { visibility: hidden; } body:has(#trouble:not([hidden])) #welcome { display: none; } @media print { #welcome { display: none !important; } }
+/* small phones: the words of the bar get a line of their own */
+@media (max-width: 374px) { #welcome { flex-wrap: wrap; } #welcome p { flex: 1 1 calc(100% - 70px); order: 1; } #welcome #later { order: 2; } #welcome [data-paste] { order: 3; flex: 1 1 100%; } }

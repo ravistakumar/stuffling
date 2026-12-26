@@ -20,7 +20,7 @@ let turn = { a: 24, b: 12, va: 0, vb: 0 }, touched = false, goal = 0, u = 0, bli
 const soft = { x: 0, vx: 0, y: 0, vy: 0, z: 0, vz: 0 }, dents = [0, 1, 2, 3].map(() => ({ p: [0, 0, 0], dir: [0, 0, 0], w: 0, v: 0, held: false })); let slot = 0;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-const mine = shelfOf("stuffling"), chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
+const mine = shelfOf("stuffling"), chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 let shown = null, reveal = null, twirl = null, own = false, antic = 0, making = null; // reveal: the pieces fly in and sew themselves together
 function trouble(title, list, { fixable = true } = {}) {
   problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request for my AI"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
